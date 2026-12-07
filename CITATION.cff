@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Which Die Ends Snakes and Ladders Fastest? Exact Results for D2 to D100 under Three End Rules"
+type: software
+authors:
+  - family-names: Morris
+    given-names: Ryan
+version: 1.0.0
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/hackmods/snakes-ladders-dice"
+url: "https://ladderlab.behind7proxies.com"
+abstract: >-
+  Exact Markov-chain analysis of Snakes and Ladders played with fair dice
+  from D2 to D100 under exact-landing, bounce-back and pass-to-win end rules,
+  for 1 to 8 players. Includes proofs (race decomposition, first-mover
+  advantage, geometric D100 games, Wald and renewal bounds for the optimal
+  die, and the harmonic-number optimal policy when the die may change every
+  roll), reproducible data and figures, and tests that check every claim.
+keywords:
+  - snakes and ladders
+  - Markov chain
+  - stopping time
+  - renewal theory
+  - stochastic shortest path
+  - dice
+  - reproducible research
+preferred-citation:
+  type: article
+  title: "Which Die Ends Snakes and Ladders Fastest? Exact Results for D2 to D100 under Three End Rules"
+  authors:
+    - family-names: Morris
+      given-names: Ryan
+  year: 2026
+  url: "https://github.com/hackmods/snakes-ladders-dice/blob/main/paper/paper.md"

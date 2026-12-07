@@ -1,0 +1,19 @@
+name: Erratum
+description: Report a wrong statement, proof step or number in the paper
+labels: [erratum]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Section, theorem or table
+      placeholder: Theorem 8(b)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Quote the statement and explain the problem. A counterexample (board, rule, die) or a failing test is ideal.
+    validations:
+      required: true
