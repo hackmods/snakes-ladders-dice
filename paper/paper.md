@@ -43,7 +43,7 @@ Section 2.3 works one small board by hand, so the reader can see every idea in t
 
 ### 2.1 Notation
 
-Every symbol below keeps one meaning throughout the paper. No letter is used in both its capital and lowercase form for different things. The "D" in a die's name, as in D6 or D$n$, is part of the name, not a variable. Letters used inside a single proof (a constant $C$, a probability $\varepsilon$) are defined where they appear.
+Every symbol below keeps one meaning throughout the paper. No letter is used in both its capital and lowercase form for different things. The "D" in a die's name, as in D6 or D$n$, is part of the name, not a variable. Letters used inside a single proof (a constant $C$, a probability $\varepsilon$, a rate $\theta$) are defined where they appear. A subscript on $L$ is always a die size; seat $j$'s token is written $L^{(j)}$.
 
 | Symbol | Meaning | Example |
 |---|---|---|
@@ -52,11 +52,11 @@ Every symbol below keeps one meaning throughout the paper. No letter is used in 
 | $d$ | distance left to the goal, $m - s$ | 63 |
 | $n$ | number of faces on the die D$n$ | 6 for a D6 |
 | $f$ | a face shown by one roll, from 1 to $n$ | 4 |
-| $X_t$ | the face shown by the $t$-th roll, a random number | |
+| $X_t$, $X$ | the face shown by the $t$-th roll, or by a generic roll: a random number | |
 | $t$ | a count of rolls or of rounds | |
 | $k$ | number of players | 2 |
 | $j$, $i$ | seat numbers; seat 1 rolls first | |
-| $L$, $L_n$ | rolls one token needs to reach $m$ playing alone (with a D$n$) | on average 26.00 for a D13, bare board, exact landing |
+| $L$, $L_n$ | rolls one token needs to reach $m$ playing alone (with a D$n$; in Section 6, with a strategy) | on average 26.00 for a D13, bare board, exact landing |
 | $G$ | rounds in a game of $k$ players | on average 18.39 for two D19s, same board |
 | $A(t)$, $A_j(t)$ | $\Pr(L > t)$: the chance a token (seat $j$'s) is still playing after $t$ rolls | $A(0) = 1$ |
 | $Z_n$ | the finishing zone of D$n$: squares $m - n$ to $m - 1$ | squares 94 to 99 for a D6 |
@@ -79,7 +79,7 @@ The proofs lean on six standard tools. Each is stated here in one line, with a r
 - **Absorbing Markov chain.** The token's next square depends only on its current square, and square $m$ is a trap it never leaves; how long such a chain takes to be absorbed is classical (Kemeny and Snell 1960, Ch. 3).
 - **Coupling.** To compare two random processes, drive both with the same random numbers; if one is then ahead of the other on every outcome, it is ahead in distribution (Lindvall 1992).
 - **Wald's identity.** If you add up independent rolls with mean $\mathbb{E}[X]$ and stop by a rule that cannot see the future, the expected total is (expected number of rolls) $\times\ \mathbb{E}[X]$ (Wald 1944).
-- **Renewal theorem.** For a walk with positive integer steps, the amount by which it first overshoots a distant level settles down to a fixed distribution, in which an overshoot of $f$ has probability $\Pr(X > f)/\mathbb{E}[X]$ (Feller 1968, Ch. XIII).
+- **Renewal theorem.** For a walk with positive integer steps, the amount by which it first overshoots a distant level settles down to a fixed distribution, in which an overshoot of $b$ has probability $\Pr(X > b)/\mathbb{E}[X]$, where $X$ is one step (Feller 1968, Ch. XIII).
 - **Bellman equation.** In a stochastic shortest-path problem, the best expected cost from each state is the best over actions of one step's cost plus the best expected cost from where that step leads (Bertsekas and Tsitsiklis 1991).
 - **Submartingale verification.** A guessed value function that no single action can beat is a true lower bound on every strategy's cost, because "cost so far plus guessed cost to go" can only drift upward (Williams 1991, Ch. 10).
 
@@ -89,7 +89,9 @@ Take a 10-square bare board ($m = 10$, no snakes or ladders) with exact landing 
 
 *Near the goal.* If $d \le n$, exactly one face of D$n$ finishes, rolls below $d$ move the token closer but still within reach, and rolls above $d$ are lost. Each roll finishes with chance exactly $1/n$ wherever the token is, so $\lambda(d) = n$: a D2 needs 2 rolls on average from distance 1 or 2, and a D3 needs 3 from distance 1, 2 or 3.
 
-*Further away.* If $d > n$, no roll can overshoot, every face is equally likely, and $\lambda(d) = 1 + \frac1n \bigl[\lambda(d-1) + \dots + \lambda(d-n)\bigr]$.
+*Further away.* If $d > n$, no roll can overshoot, every face is equally likely, and
+
+$$\lambda(d) = 1 + \frac1n \bigl[\lambda(d-1) + \dots + \lambda(d-n)\bigr].$$
 
 With a D2:
 
@@ -115,15 +117,15 @@ This small board shows every idea of Section 5. The D3 spends on average 3 rolls
 >
 > **Status:** proved.
 
-**Lemma 1 (termination).** Fix a board, rule and die. Then $L < \infty$ with probability 1 if and only if every square the token can reach from 0 can itself reach $m$. In that case $\Pr(L > t) \le C \rho^t$ for some constant $C$ and some $\rho < 1$, and every moment of $L$ is finite.
+**Lemma 1 (termination).** Fix a board, rule and die. Then $L < \infty$ with probability 1 if and only if every square the token can reach from 0 can itself reach $m$. In that case $\Pr(L > t) \le C \theta^t$ for some constant $C$ and some $\theta < 1$, and every moment of $L$ is finite.
 
-*Proof.* This is the standard classification of a finite absorbing Markov chain (Kemeny and Snell 1960, Ch. 3). If some reachable square $s$ cannot reach $m$, the token reaches $s$ with positive probability and then never finishes. Conversely, suppose every reachable square can reach $m$. From each of these finitely many squares there is a sequence of at most $m$ rolls that finishes, and we let $\varepsilon > 0$ be the smallest probability of such a sequence. Then each block of $m$ rolls finishes with probability at least $\varepsilon$, whatever happened before (the chain has no memory), so $\Pr(L > t) \le (1 - \varepsilon)^{\lfloor t/m \rfloor}$. This is of the form $C\rho^t$ with $\rho = (1-\varepsilon)^{1/m}$ and $C = 1/(1-\varepsilon)$, and a geometric tail makes every moment finite. $\square$
+*Proof.* This is the standard classification of a finite absorbing Markov chain (Kemeny and Snell 1960, Ch. 3). If some reachable square $s$ cannot reach $m$, the token reaches $s$ with positive probability and then never finishes. Conversely, suppose every reachable square can reach $m$. From each of these finitely many squares there is a sequence of at most $m$ rolls that finishes, and we let $\varepsilon > 0$ be the smallest probability of such a sequence. Then each block of $m$ rolls finishes with probability at least $\varepsilon$, whatever happened before (the chain has no memory), so $\Pr(L > t) \le (1 - \varepsilon)^{\lfloor t/m \rfloor}$. This is of the form $C\theta^t$ with $\theta = (1-\varepsilon)^{1/m}$ and $C = 1/(1-\varepsilon)$, and a geometric tail makes every moment finite. $\square$
 
 The condition fails more often than one might think. With exact landing, a D2 cannot finish on 37 of 200 random boards with 8 ladders and 10 snakes (`data/verification.json`), and in every one of those cases the reason is two adjacent snake heads: a D2 can never step over both. Pass to win is not immune: snakes on 98 and 99 trap a D2 forever. Our code checks the condition before computing anything and reports an infinite expected length when it fails.
 
 ## 3. Races
 
-Write $A_j(t) = \Pr(L_j > t)$ for the chance that the token in seat $j$ is still playing after $t$ of its own rolls, where $L_j$ is its finishing time when it plays alone.
+Write $A_j(t) = \Pr(L^{(j)} > t)$ for the chance that the token in seat $j$ is still playing after $t$ of its own rolls, where $L^{(j)}$ is its finishing time when it plays alone.
 
 > **In words.** Because tokens never touch each other, the chance that a whole game is still going is just the product of each player's chance of still going. So to analyse a race we only need to analyse one token at a time.
 >
@@ -145,7 +147,7 @@ So a whole race needs only one survival curve per player. We compute $A(t)$ by p
 >
 > **Status:** proved.
 
-**Theorem 2 (first-mover advantage).** If all players use the same die, then $\Pr(\text{seat } j \text{ wins}) \ge \Pr(\text{seat } j+1 \text{ wins})$ for every $j$.
+**Theorem 2 (first-mover advantage).** If all players use the same die, then $\Pr(\text{seat } j \text{ wins}) \ge \Pr(\text{seat } j+1 \text{ wins})$ for $1 \le j \le k - 1$.
 
 *Proof.* With the same die every seat has the same curve $A$. By Theorem 1, the chance that seat $j$ wins on its $(t+1)$-th roll is
 
@@ -219,7 +221,7 @@ $$\Pr(L_n > t) \ge \left(1 - \frac1n\right)^t, \qquad \mathbb{E}[L_n] \ge n, \qq
 >
 > **Status:** proved.
 
-**Corollary 6 (the D100 is a geometric clock).** If $n \ge m$, every square $s < m$ is within one roll of $m$, so every roll finishes with probability exactly $1/n$, whatever the board. Then $L_n$ is exactly Geometric$(1/n)$, and with a D100 one player needs 100 rolls on average and $k$ players need $1/(1 - 0.99^k)$ rounds: 50.25, 33.67 and 25.38 rounds for 2, 3 and 4 players on every board (Figure 3). The expected number of rolls by everybody together is 100 for any $k$.
+**Corollary 6 (the D100 is a geometric clock).** With exact landing or bounce back, if $n \ge m$, every square $s < m$ is within one roll of $m$, so every roll finishes with probability exactly $1/n$, whatever the board. Then $L_n$ is exactly Geometric$(1/n)$, and with a D100 one player needs 100 rolls on average and $k$ players need $1/(1 - 0.99^k)$ rounds: 50.25, 33.67 and 25.38 rounds for 2, 3 and 4 players on every board (Figure 3). The expected number of rolls by everybody together is 100 for any $k$.
 
 ![Figure 3. Exact landing on all four boards, two players. All curves meet at the D100, which is the same geometric clock on every board.](../figures/fig2-boards-exact.svg)
 
@@ -231,9 +233,9 @@ Call $Z_n = \{m - n, \dots, m - 1\}$ the *finishing zone* of D$n$: the squares f
 
 **Theorem 7 (zone decomposition).** Suppose $n < m$ and no jump starts in $Z_n$. Let $\tau_n$ be the first time the token is in $Z_n$. Under exact landing and under bounce back,
 
-$$L_n = \tau_n + W, \qquad W \sim \text{Geometric}(1/n) \text{ independent of } \tau_n,$$
+$$L_n = \tau_n + W,$$
 
-and $\tau_n$ has the same distribution under both rules. In particular the two rules give the same distribution of $L_n$, and $\mathbb{E}[L_n] = \mathbb{E}[\tau_n] + n$.
+where the wait $W$ is Geometric$(1/n)$ and independent of $\tau_n$, and $\tau_n$ has the same distribution under both rules. In particular the two rules give the same distribution of $L_n$, and $\mathbb{E}[L_n] = \mathbb{E}[\tau_n] + n$. (If snakes can stop the token from ever reaching the zone, then on that event $\tau_n = L_n = \infty$ and both sides are infinite; the statement about $W$ is on the event $\tau_n < \infty$.)
 
 *Proof.* Before $\tau_n$ the token is below $m - n$, so no roll can pass $m$ and both rules move it identically. Once in $Z_n$ at square $s$: under exact landing, faces below $m - s$ move it forward within $Z_n$, the face $m - s$ finishes, and larger faces leave it in place; under bounce back, a face $f > m - s$ lands on $2m - s - f \ge m - n$, again inside $Z_n$. Since no jump starts in $Z_n$, the token never leaves the zone, and from every square of the zone exactly one face of $n$ finishes. So after $\tau_n$ each roll is a fresh $1/n$ chance whatever the path, and the remaining time $W$ is Geometric$(1/n)$, with mean $n$. $\square$
 
@@ -259,11 +261,15 @@ Putting $\mathbb{E}[\Delta] = n$ and $\mathbb{E}[\Delta] = 1$ gives the two boun
 
 (b) We now need $\mathbb{E}[\Delta]$ more precisely. Let $O = (X_1 + \dots + X_{\tau_n}) - (m - n)$ be the overshoot: how far past square $m - n$ the token lands when it enters the zone, between 0 and $n - 1$. Then $\Delta = n - O$. The *renewal theorem* describes the overshoot of a walk with positive integer steps over a distant level. Its condition is that the step sizes have no common factor above 1, which holds since a step of 1 is possible. As $m \to \infty$ the overshoot then settles to the distribution
 
-$$\Pr(O = f) = \frac{\Pr(X > f)}{\mathbb{E}[X]} = \frac{2(n - f)}{n(n + 1)}, \qquad 0 \le f \le n - 1$$
+$$\Pr(O = b) = \frac{\Pr(X > b)}{\mathbb{E}[X]} = \frac{2(n - b)}{n(n + 1)}, \qquad 0 \le b \le n - 1$$
 
-(Feller 1968, Ch. XIII). Intuitively, a long step is more likely to be the one that crosses the level, and a step of size $X$ crosses with an overshoot that is equally likely to be any of $0, \dots, X - 1$. This distribution has mean $(n - 1)/3$; since $O$ is bounded, its mean converges too, so $\mathbb{E}[\Delta] \to n - (n-1)/3 = (2n + 1)/3$. Substituting into Wald's identity, $\mathbb{E}[\tau_n] = 2\bigl(m - (2n+1)/3\bigr)/(n + 1) + \text{(error)} = (6m - 4n - 2)/(3(n+1)) + \text{(error)}$, which gives (b). $\square$
+(Feller 1968, Ch. XIII), where $X$ is one roll. Intuitively, a long step is more likely to be the one that crosses the level, and a step of size $X$ crosses with an overshoot that is equally likely to be any of $0, \dots, X - 1$. This distribution has mean $(n - 1)/3$; since $O$ is bounded, its mean converges too, so $\mathbb{E}[\Delta] \to n - (n-1)/3 = (2n + 1)/3$. Substituting into Wald's identity,
 
-The bounds of (a) are only $2(n - 1)/(n + 1) < 2$ rolls apart, which is already enough to locate the optimum: the smallest upper bound over $n$ is $27.14$ at $n = 13$, and only $n = 10, \dots, 19$ have lower bounds below it. So the single-player optimum is proved to be one of D10 to D19.
+$$\mathbb{E}[\tau_n] = \frac{2\bigl(m - (2n+1)/3\bigr)}{n + 1} + \text{(error)} = \frac{6m - 4n - 2}{3(n+1)} + \text{(error)},$$
+
+which gives (b). $\square$
+
+The bounds of (a) are only $2(n - 1)/(n + 1) < 2$ rolls apart, which is already enough to locate the optimum: the smallest upper bound over $n$ is $27.14$ at $n = 13$, and only $n = 10, \dots, 19$ have lower bounds below it, while the D100 needs 100 rolls (Corollary 6). So the single-player optimum is proved to be one of D10 to D19.
 
 Part (b) is far more accurate at $m = 100$ than its limit statement promises. Numerically, its error shrinks geometrically as $m$ grows (as expected for steps of bounded size), and on the 100-square board it is below $10^{-13}$ for $n \le 6$, $3 \times 10^{-9}$ for D10 and $1.9 \times 10^{-7}$ for D13 (Figure 4, `data/bare-exact-bounds.csv`). The approximation equals $26$ exactly at $n = 13$, and an exact rational computation gives the true value
 
@@ -337,7 +343,7 @@ So $V$ solves the Bellman equation, with the minimum at the stated die.
 
 *Verification.* Take any strategy, which may choose its dice in any way, even using the past. Let $L$ be its number of rolls and $d_t$ the distance after $t$ rolls, starting from $d_0 = d$. Consider "rolls used so far plus $V$ of where we are now", $Y_t = \min(t, L) + V(d_{\min(t, L)})$. If the game is not over after $t$ rolls and the next roll uses D$n$, the expected change in $Y$ is $Q(d_t, n) - V(d_t) \ge 0$. So $Y_t$ is a *submartingale*: it can only drift upward on average, and $V(d) = Y_0 \le \mathbb{E}[Y_t] = \mathbb{E}[\min(t, L)] + \mathbb{E}[V(d_{\min(t, L)})]$ for every $t$. If $\mathbb{E}[L] = \infty$ there is nothing to prove. Otherwise $L$ is finite with probability 1; let $t \to \infty$: the first term increases to $\mathbb{E}[L]$, and the second tends to $\mathbb{E}[V(d_L)] = V(0) = 0$ because $V$ is bounded by $V(m)$. So $V(d) \le \mathbb{E}[L]$ for every strategy. The stated strategy attains $V$: it finishes within $d$ rolls apart from the wait at distance 1, which has mean 2, so its $\mathbb{E}[L]$ is finite, every inequality above is an equality, and its expected cost is exactly $V(d)$. $\square$
 
-There is a pleasant way to see the formula. Rolling D$d$ from distance $d$ never wastes a roll and sends the token to a uniformly random smaller distance. From any start above $d'$, such a uniform descent visits distance $d'$ with probability exactly $1/(d' + 1)$. (If $\varphi(d)$ is that probability from distance $d$, then $d\,\varphi(d) = 1 + \sum_{d' < d'' < d} \varphi(d'')$, which forces $\varphi(d) = \varphi(d - 1) = \dots = \varphi(d'+1) = 1/(d'+1)$.) Summing over $d' = 0, \dots, d - 1$ gives $H_d$ expected rolls. The only flaw is that there is no D1: distance 1 is visited with probability $\tfrac12$ and costs two rolls on average instead of one, which adds $\tfrac12$.
+There is a pleasant way to see the formula. Rolling D$d$ from distance $d$ never wastes a roll and sends the token to a uniformly random smaller distance. From any start above $d'$, such a uniform descent visits distance $d'$ with probability exactly $1/(d' + 1)$. (If $\varphi(d)$ is that probability from distance $d$, then $d\,\varphi(d) = 1 + \sum_{d' < d'' < d} \varphi(d'')$, which forces $\varphi(d) = \varphi(d - 1) = \dots = \varphi(d'+1) = 1/(d'+1)$.) Every roll lands on a new, smaller distance, so the number of rolls is the number of distances $0, \dots, d - 1$ visited, and summing the chances $1/(d'+1)$ over $d' = 0, \dots, d - 1$ gives $H_d$ expected rolls. The only flaw is that there is no D1: distance 1 is visited with probability $\tfrac12$ and costs two rolls on average instead of one, which adds $\tfrac12$.
 
 Bounce back does better still, 5.347 rolls on the bare board (a numerical result), because a deliberately large die can bounce a miss to a short distance: from distance 50, a D51 that rolls 51 lands one square below the goal. With pass to win no switching helps on any of our boards (also numerical): the D100 is optimal from every square. Table 3 gives the Strategist on every board, with any die and with only the D&D dice D2, D4, D6, D8, D12, D20 and D100 (Section 7.1). On Garden Party with exact landing the optimal plan (Figure 7) still rolls the die that matches the distance on most squares, but from 74 to 79 it switches to a small die aimed at the foot of the ladder from 80 to 99.
 

@@ -63,7 +63,7 @@ const toc = headings
 
 // The byline and links before the Abstract repeat the page header, so the web page starts at the Abstract.
 // Tables scroll sideways on phones instead of squashing.
-const paperBody = body.replace(/^[\s\S]*?(?=<h2)/, '').replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')
+const paperBody = body.replace(/^[\s\S]*?(?=<h2)/, '').replace(/<table([^>]*)>/g, '<div class="table-wrap"><table$1>').replace(/<\/table>/g, '</table></div>')
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -199,7 +199,8 @@ nav.links a:hover { color: var(--ink); background: #181c25; }
 /* The notation table has a prose column, so it wraps instead of scrolling. */
 .paper table.notation td { white-space: normal; vertical-align: top; }
 .paper table.notation td:first-child { white-space: nowrap; }
-.paper table.notation td:nth-child(2) { min-width: 16em; }
+.paper table.notation td:nth-child(2) { min-width: 9em; }
+.paper table.notation :is(td, th) { padding-inline: 8px; }
 /* "In words" boxes before each result. */
 .paper blockquote { margin: 1.4em 0 .8em; padding: .7em 1.1em; background: #eef3fb; border-left: 4px solid var(--link); border-radius: 0 12px 12px 0; font-size: .94em; }
 .paper blockquote p { margin: .35em 0; }
