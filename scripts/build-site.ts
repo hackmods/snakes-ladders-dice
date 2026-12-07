@@ -48,17 +48,18 @@ const BIBTEX = `@misc{morris2026snakes,
   note         = {Paper, code and data}
 }`
 
-// Results shown as cards above the paper. Every number is read from data/.
+// Results shown as cards above the paper: the rule in plain words, the answer, and the D6 for scale. Every number is read from data/.
 const cards = [
-  { tone: 'exact', k: 'Exact landing', v: `D${best2.exact['2'].die}`, s: `${f2(best2.exact['2'].mean)} rounds for 2 players, against ${f2(summary.garden_d6_2p.exact)} with a D6` },
-  { tone: 'bounce', k: 'Bounce back', v: `D${best2.bounce['2'].die}`, s: `${f2(best2.bounce['2'].mean)} rounds, against ${f2(summary.garden_d6_2p.bounce)} with a D6` },
-  { tone: 'pass', k: 'Pass to win', v: `D${best2.overshoot['2'].die}`, s: `${f2(best2.overshoot['2'].mean)} rounds, against ${f2(summary.garden_d6_2p.overshoot)} with a D6` },
-  { tone: 'gold', k: 'A new die every roll', v: `${f2(strat.value)}`, s: `rolls alone (exact landing), against ${f2(strat.best_fixed)} with the best single die, D${strat.best_fixed_die}` },
+  { tone: 'exact', k: 'Exact landing', r: 'You must land on 100 exactly. Roll too high and you stay put.', v: `D${best2.exact['2'].die}`, s: `${f2(best2.exact['2'].mean)} rounds on average, against ${f2(summary.garden_d6_2p.exact)} with a D6` },
+  { tone: 'bounce', k: 'Bounce back', r: 'Roll too high and you count back down from 100.', v: `D${best2.bounce['2'].die}`, s: `${f2(best2.bounce['2'].mean)} rounds on average, against ${f2(summary.garden_d6_2p.bounce)} with a D6` },
+  { tone: 'pass', k: 'Pass to win', r: 'Reaching or passing 100 wins.', v: `D${best2.overshoot['2'].die}`, s: `${f2(best2.overshoot['2'].mean)} rounds on average, against ${f2(summary.garden_d6_2p.overshoot)} with a D6` },
+  { tone: 'gold', k: 'A new die every roll', r: 'Alone, exact landing, free to pick any die before each roll.', v: `${f2(strat.value)}`, s: `rolls on average, against ${f2(strat.best_fixed)} with the best single die (D${strat.best_fixed_die})` },
 ]
 
+// Heading text comes from markdown-it with tags stripped, so it is already HTML-escaped: no esc() here.
 const toc = headings
   .filter((h) => h.level === 2 || /^7\.1/.test(h.text))
-  .map((h) => `<li class="l${h.level}"><a href="#${h.id}">${esc(h.text)}</a></li>`)
+  .map((h) => `<li class="l${h.level}"><a href="#${h.id}">${h.text}</a></li>`)
   .join('')
 
 // The byline and links before the Abstract repeat the page header, so the web page starts at the Abstract.
@@ -162,6 +163,7 @@ nav.links a:hover { color: var(--ink); background: #181c25; }
 .card .k { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--c); }
 .card .k::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
 .card .v { margin-top: 6px; font-size: 40px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.card .r { margin-top: 4px; font-size: 13px; color: var(--ink2); min-height: 2.6em; }
 .card .s { font-size: 13px; color: var(--ink2); }
 .exact { --c: var(--exact); } .bounce { --c: var(--bounce); } .pass { --c: var(--pass); } .gold { --c: var(--gold); }
 
@@ -299,7 +301,7 @@ const html = `<!doctype html>
       <h1>${titleHtml}</h1>
       <p class="subtitle">${esc(rest ?? '')}</p>
       <div class="byline">Ryan Morris · open paper, code and data (CC BY 4.0 and MIT)</div>
-      <p class="lede">Exact answers, with proofs, for every fair die from a D2 to a D100, 1 to 4 players and the three common rules for the last square. These are the results for the Garden Party board, 2 players unless noted:</p>
+      <p class="lede">Which die should you roll to finish a game of Snakes &amp; Ladders fastest? This paper works it out exactly, with proofs, for every fair die from a D2 (a coin flip) to a D100, for 1 to 4 players and for the three usual rules about reaching square 100. The answers below are for the Garden Party board with 2 players.</p>
       <div class="actions">
         <a class="btn primary" href="paper.pdf">Read the PDF</a>
         <a class="btn" href="${LAB}">Try it in Ladder Lab</a>
@@ -309,7 +311,7 @@ const html = `<!doctype html>
     </div>
     <a class="hero-fig" href="#fig1-garden-rules" aria-label="Figure 1: average game length for every die. Go to the figure in the paper">${heroFig}</a>
   </div>
-  <div class="cards">${cards.map((c) => `<div class="card ${c.tone}"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="s">${c.s}</div></div>`).join('')}</div>
+  <div class="cards">${cards.map((c) => `<div class="card ${c.tone}"><div class="k">${c.k}</div><div class="r">${c.r}</div><div class="v">${c.v}</div><div class="s">${c.s}</div></div>`).join('')}</div>
 </div></section>
 
 <div class="shell layout">
@@ -327,11 +329,11 @@ const html = `<!doctype html>
       <pre id="bibtex">${esc(BIBTEX)}</pre>
       <button class="copy" type="button" data-copy="bibtex">Copy BibTeX</button>
     </section>
-    <section class="box"><h2>Checked three ways</h2><ul class="checks">
-      <li>Two exact methods agree to<b>${verify.forward_iteration_vs_linear_solve_max_relative_difference.toExponential(1)}</b></li>
-      <li>Monte Carlo inside its 95% interval<b>${verify.monte_carlo_within_95pct_interval} of ${verify.monte_carlo_configurations}</b></li>
-      <li>Largest Monte Carlo |z|<b>${verify.monte_carlo_largest_abs_z}</b></li>
-      <li>Theorem 9 against policy iteration<b>${verify.theorem9_value_max_abs_difference.toExponential(1)}</b></li>
+    <section class="box"><h2>How it was checked</h2><ul class="checks">
+      <li>Two exact methods differ by at most<b>${verify.forward_iteration_vs_linear_solve_max_relative_difference.toExponential(1)}</b></li>
+      <li>Simulations inside their 95% range<b>${verify.monte_carlo_within_95pct_interval} of ${verify.monte_carlo_configurations}</b></li>
+      <li>Largest simulation miss (z-score)<b>${verify.monte_carlo_largest_abs_z}</b></li>
+      <li>Theorem 9 formula against the solver<b>${verify.theorem9_value_max_abs_difference.toExponential(1)}</b></li>
     </ul><p style="margin:10px 0 0;color:var(--ink3);font-size:12.5px">Every number on this page is rebuilt from the code by <code>npm run reproduce</code>, and CI fails if any committed file changes.</p></section>
   </div></aside>
 </div>
@@ -345,6 +347,10 @@ const html = `<!doctype html>
 </body>
 </html>
 `
+
+// Text that was escaped twice shows up on the page as "&amp;" or "&lt;" (the 7.1 contents entry once read "D&amp;D").
+const doubled = html.match(/&amp;(?:amp|lt|gt|quot|#\d+);/)
+if (doubled) throw new Error(`double-escaped text in index.html near: ${html.slice(Math.max(0, doubled.index! - 60), doubled.index! + 20)}`)
 
 // Write the site.
 rmSync(OUT, { recursive: true, force: true })
