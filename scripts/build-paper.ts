@@ -1,47 +1,16 @@
 /**
- * Builds paper/paper.pdf from paper/paper.md: KaTeX for the maths, the SVG figures inlined, printed by a
- * locally installed Chromium-family browser through playwright-core (Edge on Windows, Chrome elsewhere).
+ * Builds paper/paper.pdf from paper/paper.md (rendered by scripts/render-paper.ts), printed by a locally
+ * installed Chromium-family browser through playwright-core (Edge on Windows, Chrome elsewhere).
  *   node scripts/build-paper.ts            write paper/paper.pdf
  *   node scripts/build-paper.ts --html     also keep paper/paper.html (self-contained)
  * Set BROWSER_CHANNEL (msedge, chrome) or BROWSER_PATH to choose the browser.
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { createRequire } from 'node:module'
-import { fileURLToPath } from 'node:url'
-import katex from 'katex'
-import MarkdownIt from 'markdown-it'
+import { writeFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { chromium } from 'playwright-core'
+import { renderPaper, root } from './render-paper.ts'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const require = createRequire(import.meta.url)
-const md = readFileSync(join(root, 'paper', 'paper.md'), 'utf8').replace(/\r\n/g, '\n')
-
-// 1. Pull the maths out before markdown sees it, so underscores and backslashes survive.
-const maths: string[] = []
-const hold = (tex: string, display: boolean) => {
-  maths.push(katex.renderToString(tex.trim(), { displayMode: display, throwOnError: true, strict: 'ignore', output: 'html' }))
-  return `@@MATH${maths.length - 1}@@`
-}
-let src = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex: string) => `\n\n${hold(tex, true)}\n\n`)
-src = src.replace(/(?<![\\$])\$([^$\n]+?)\$/g, (_, tex: string) => hold(tex, false))
-
-// 2. Markdown to HTML, then put the maths back and inline the figures with their captions.
-const mdit = new MarkdownIt({ html: false, linkify: true, typographer: false })
-let body = mdit.render(src)
-body = body.replace(/@@MATH(\d+)@@/g, (_, i: string) => maths[Number(i)])
-body = body.replace(/<p><img src="\.\.\/figures\/([\w.-]+\.svg)" alt="([^"]*)"><\/p>/g, (_, file: string, alt: string) => {
-  const svg = readFileSync(join(root, 'figures', file), 'utf8').replace(/<\?xml[^>]*>/, '')
-  return `<figure>${svg}<figcaption>${alt}</figcaption></figure>`
-})
-if (/@@MATH|<img /.test(body)) throw new Error('unreplaced maths or image left in the HTML')
-
-// 3. KaTeX styles with the fonts embedded, so the HTML is self-contained.
-const katexDir = dirname(require.resolve('katex/package.json'))
-const katexCss = readFileSync(join(katexDir, 'dist', 'katex.min.css'), 'utf8').replace(/url\((fonts\/[^)]+\.woff2)\)\s*format\("woff2"\)(,[^;}]*)?/g, (_, f: string) => {
-  const data = readFileSync(join(katexDir, 'dist', f)).toString('base64')
-  return `url(data:font/woff2;base64,${data}) format("woff2")`
-})
+const { title, body, katexCss } = renderPaper()
 
 const css = `
 @page { size: A4; margin: 20mm 18mm 22mm; }
@@ -61,11 +30,11 @@ figcaption { font-size: 9pt; color: #464b55; margin-top: 4pt; text-align: left; 
 .katex-display { margin: 8pt 0; overflow-x: auto; overflow-y: hidden; }
 hr { border: 0; border-top: 1px solid #d5d8de; margin: 16pt 0; }
 `
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Which Die Ends Snakes and Ladders Fastest?</title><style>${katexCss}</style><style>${css}</style></head><body>${body}</body></html>`
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><style>${katexCss}</style><style>${css}</style></head><body><h1>${title}</h1>${body}</body></html>`
 
 if (process.argv.includes('--html')) writeFileSync(join(root, 'paper', 'paper.html'), html)
 
-// 4. Print.
+// Print.
 const channel = process.env.BROWSER_CHANNEL ?? (process.platform === 'win32' ? 'msedge' : 'chrome')
 const executablePath = process.env.BROWSER_PATH ?? (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)
 const browser = await chromium.launch(executablePath ? { executablePath } : { channel })
