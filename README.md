@@ -38,7 +38,7 @@ Exact answers, with proofs, for every fair die from a **D2 to a D100**, **1 to 4
 
 ## The short answer
 
-Rolling more is better **only if passing 100 counts**. Then the D100 wins on every board we studied, finishing a two-player game in about 2.25 rounds. If you must land exactly on 100, a big die gets you close fast, but from there only one face finishes, so every roll becomes a 1-in-*n* lottery ticket. The best die balances walking to the top against waiting there, and lands near **√(2mN) − 1 faces** for *N* players on an *m*-square board: D13 alone, D19 for two players, D23 for three, D27 for four.
+Rolling more is better **only if passing 100 counts**. Then the D100 wins on every board we studied, finishing a two-player game in about 2.25 rounds. If you must land exactly on 100, a big die gets you close fast, but from there only one face finishes, so every roll becomes a 1-in-*n* lottery ticket. The best die balances walking to the top against waiting there, and on a bare board lands near **√(2mk) − 1 faces** for *k* players on an *m*-square board: D13 alone, D19 for two players, D23 for three, D27 for four (a pattern we checked for 1 to 8 players, not a proof).
 
 | Garden Party, 2 players | Fastest die | Rounds | D6 | D100 |
 |---|---|---|---|---|
@@ -52,22 +52,26 @@ Filtered to D2, D4, D6, D8, D12, D20 and D100 ([data/dnd-dice.csv](data/dnd-dice
 
 ![The D&D dice on Garden Party, two players](figures/fig7-dnd-dice.svg)
 
-## What is proved
+## What is proved, and what is not
 
-| Result | Statement |
-|---|---|
-| Lemma 1 | A token finishes almost surely iff every square it can reach can still reach 100. With exact landing a D2 is trapped on 37 of 200 random boards. |
-| Theorem 1 | Races between independent tokens reduce to products of single-token survival functions. |
-| Theorem 2 | With identical dice, earlier seats never win less often. |
-| Theorem 3 | Pass to win, bare board, *n* ≥ *m* − 1: E[*T*] = (1 + 1/*n*)^(*m*−1), tending to *e*. |
-| Theorem 4 | Pass to win, bare board: bigger dice are never slower (a coupling proof). |
-| Proposition 5 | With jumps that fails: on the "Gauntlet" board a D2 (3 rolls) beats a D100 (25.755). |
-| Theorem 6 | Exact or bounce: no roll finishes with probability above 1/*n*; the D100 game is exactly geometric on **every** board (50.25 rounds for two players). |
-| Theorem 7 | If no jump starts within reach of 100, *T* = τ + Geometric(1/*n*) and bounce back equals exact landing. |
-| Theorem 8 | Bare board, exact: *n* + 2(*m* − *n*)/(*n* + 1) ≤ E[*T*] ≤ *n* + 2(*m* − 1)/(*n* + 1), and E[*T*] ≈ *n* + (6*m* − 4*n* − 2)/(3(*n* + 1)). The best die, D13, takes 26 − 1.9 × 10⁻⁷ rolls. |
-| Theorem 9 | Free choice of die every roll (bare board, exact): roll the die equal to the distance left. Expected rolls H₁₀₀ + ½ ≈ 5.687, against 26 for the best fixed die. |
+Notation as in the paper (Section 2.1): *m* = 100 is the goal square, *n* the number of faces, *k* the number of players, *L* the rolls one token needs alone and *G* the rounds in a game. Each result carries the paper's status label. Section 2.3 of the paper works a 10-square board by hand.
 
-Every theorem is also checked numerically in [`tests/`](tests), together with an independent joint-chain computation and Monte Carlo simulation.
+| Result | Statement | Status |
+|---|---|---|
+| Lemma 1 | A token finishes almost surely iff every square it can reach can still reach 100. With exact landing a D2 is trapped on 37 of 200 random boards. | proved |
+| Theorem 1 | Races between independent tokens reduce to products of single-token survival chances. | proved |
+| Theorem 2 | With identical dice, earlier seats never win less often. | proved |
+| Theorem 3 | Pass to win, bare board, *n* ≥ *m* − 1: E[*L*] = (1 + 1/*n*)^(*m*−1), tending to *e*. | proved |
+| Theorem 4 | Pass to win, bare board: bigger dice are never slower (a coupling proof). | proved |
+| Proposition 5 | With jumps that fails: on the "Gauntlet" board a D2 (3 rolls) beats a D100 (25.755). | proved for these cases |
+| Theorem 6, Corollary 6 | Exact or bounce: no roll finishes with probability above 1/*n*; the D100 game is exactly geometric on **every** board (50.25 rounds for two players). | proved |
+| Theorem 7 | If no jump starts within reach of 100, *L* = τ + *W* with the wait *W* Geometric(1/*n*), and bounce back equals exact landing. | proved |
+| Theorem 8(a) | Bare board, exact: *n* + 2(*m* − *n*)/(*n* + 1) ≤ E[*L*] ≤ *n* + 2(*m* − 1)/(*n* + 1), so the single-player best die is one of D10 to D19. | proved |
+| Theorem 8(b) | E[*L*] ≈ *n* + (6*m* − 4*n* − 2)/(3(*n* + 1)), exact as *m* → ∞. At *m* = 100 the error is below 2 × 10⁻⁷ rolls up to D13 and grows to 0.33 at D99; the best die, D13, takes 26 − 1.9 × 10⁻⁷ rolls. | approximation (error shown) |
+| Observation 1 | Bare board, exact: the best die for *k* = 1 to 8 players is ⌊√(2*mk*) − 1⌋. It fails on the 10-square worked example. | numerical observation |
+| Theorem 9 | Free choice of die every roll (bare board, exact): roll the die equal to the distance left. Expected rolls H₁₀₀ + ½ ≈ 5.687, against 26 for the best fixed die. | proved (guess and verify) |
+
+Every result is also checked numerically in [`tests/`](tests), together with an independent joint-chain computation, Monte Carlo simulation and the worked example in exact fractions.
 
 ## Reproduce everything
 
@@ -75,7 +79,7 @@ Requires Node.js 22.18 or newer (TypeScript runs natively, no build step).
 
 ```sh
 npm ci
-npm test            # 27 tests: rules, every theorem, Monte Carlo, paper-vs-data consistency
+npm test            # 31 tests: rules, every result, Monte Carlo, the worked example, paper-vs-data consistency
 npm run reproduce   # rewrites data/ and figures/ (about 15 seconds)
 npm run check       # regenerates in memory and fails if any committed file differs
 npm run typecheck
