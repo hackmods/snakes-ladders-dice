@@ -64,7 +64,7 @@ const toc = headings
 
 // The byline and links before the Abstract repeat the page header, so the web page starts at the Abstract.
 // Tables scroll sideways on phones instead of squashing.
-const paperBody = body.replace(/^[\s\S]*?(?=<h2)/, '').replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')
+const paperBody = body.replace(/^[\s\S]*?(?=<h2)/, '').replace(/<table([^>]*)>/g, '<div class="table-wrap"><table$1>').replace(/<\/table>/g, '</table></div>')
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -198,6 +198,14 @@ nav.links a:hover { color: var(--ink); background: #181c25; }
 .paper th, .paper td { padding: 7px 10px; border-bottom: 1px solid #e3e5ea; text-align: left; white-space: nowrap; }
 .paper th { background: #f1f2f4; font-weight: 650; }
 .paper tr:last-child td { border-bottom: 0; }
+/* The notation table has a prose column, so it wraps instead of scrolling. */
+.paper table.notation td { white-space: normal; vertical-align: top; }
+.paper table.notation td:first-child { white-space: nowrap; }
+.paper table.notation td:nth-child(2) { min-width: 9em; }
+.paper table.notation :is(td, th) { padding-inline: 8px; }
+/* "In words" boxes before each result. */
+.paper blockquote { margin: 1.4em 0 .8em; padding: .7em 1.1em; background: #eef3fb; border-left: 4px solid var(--link); border-radius: 0 12px 12px 0; font-size: .94em; }
+.paper blockquote p { margin: .35em 0; }
 .paper figure { margin: 1.6em 0; }
 .paper figure svg { display: block; width: 100%; height: auto; border: 1px solid #e3e5ea; border-radius: 12px; }
 .paper figcaption { margin-top: .6em; font-size: .86em; color: #4b515c; }

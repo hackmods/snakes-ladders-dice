@@ -57,6 +57,8 @@ export function renderPaper(): RenderedPaper {
     const svg = readFileSync(join(root, 'figures', file), 'utf8').replace(/<\?xml[^>]*>/, '')
     return `<figure id="${slug(file.replace(/\.svg$/, ''))}">${svg}<figcaption>${alt}</figcaption></figure>`
   })
+  // The notation table (first header cell "Symbol") gets a class so it can wrap its prose column.
+  body = body.replace(/<table>(\s*<thead>\s*<tr>\s*<th>Symbol<\/th>)/, '<table class="notation">$1')
   if (/@@MATH|<img /.test(body)) throw new Error('unreplaced maths or image left in the HTML')
 
   // 3. Ids on headings, for links and the website's table of contents.

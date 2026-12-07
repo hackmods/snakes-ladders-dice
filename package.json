@@ -1,6 +1,6 @@
 {
   "name": "snakes-ladders-dice",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Which die finishes Snakes and Ladders fastest? Exact Markov-chain analysis of D2 to D100 under three end rules, with proofs, reproducible data and figures.",
   "license": "MIT",
   "private": true,

@@ -252,7 +252,7 @@ put(
     xs: bdice,
     lines: [
       { label: 'Upper bound', values: bdice.map((d) => exactBareBounds(d).upper), dashed: true, color: '#8a909c' },
-      { color: SERIES[0], label: 'E[T] exact', values: bdice.map((d) => bareExact[d - 2].mean) },
+      { color: SERIES[0], label: 'E[L] exact', values: bdice.map((d) => bareExact[d - 2].mean) },
       { label: 'Lower bound', values: bdice.map((d) => exactBareBounds(d).lower), dashed: true, color: '#b3b8c2' },
     ],
     band: { lower: bdice.map((d) => exactBareBounds(d).lower), upper: bdice.map((d) => exactBareBounds(d).upper), label: '' },
@@ -268,13 +268,13 @@ put(
   'figures/fig4-scaling.svg',
   lineChart({
     title: 'More players, bigger best die (bare board, exact landing)',
-    subtitle: 'Optimal die for N players against the heuristic sqrt(2mN) - 1.',
+    subtitle: 'Optimal die for k players against the heuristic sqrt(2mk) - 1.',
     xs: scaling.map((r) => r[0] as number),
     lines: [
       { label: 'Optimal die', values: scaling.map((r) => r[1] as number) },
-      { label: 'sqrt(2mN) - 1', values: scaling.map((r) => r[3] as number), dashed: true },
+      { label: 'sqrt(2mk) - 1', values: scaling.map((r) => r[3] as number), dashed: true },
     ],
-    xLabel: 'Players N',
+    xLabel: 'Players k',
     yLabel: 'Die size (faces)',
     xTicks: [1, 2, 3, 4, 5, 6, 7, 8],
     yMin: 0,
