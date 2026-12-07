@@ -88,6 +88,8 @@ npm run social      # redraws assets/social-preview.png (needs Edge or Chrome)
 
 Every push to `main` rebuilds and publishes the website at <https://ryanmorris.ca/snakes-ladders-dice/> (`.github/workflows/pages.yml`).
 
+**Social preview reminder.** The website picks up `assets/social-preview.png` on its own, but GitHub's link preview for this repository does not: GitHub has no API for it. Whenever `npm run social` changes the image, a repository admin must upload it by hand under **Settings → General → Social preview → Edit → Upload an image**.
+
 ## Layout
 
 | Path | Contents |
