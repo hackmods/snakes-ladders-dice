@@ -28,7 +28,7 @@ test('Table 2 matches data/bare-exact-scaling.csv', () => {
   const rows = csv('bare-exact-scaling.csv')
   has(`| Fastest die | ${rows.map((r) => `D${r.best_die}`).join(' | ')} |`)
   has(`| Expected rounds | ${rows.map((r) => f2(r.mean_rounds)).join(' | ')} |`)
-  has(`| √(2mN) − 1 | ${rows.map((r) => f2(r.sqrt_2mN_minus_1)).join(' | ')} |`)
+  has(`| √(2mk) − 1 | ${rows.map((r) => f2(r.sqrt_2mN_minus_1)).join(' | ')} |`)
   for (const r of rows) assert.equal(Number(r.best_die), Math.floor(Number(r.sqrt_2mN_minus_1)), `N = ${r.players}`)
 })
 
@@ -61,17 +61,38 @@ test('Table 4 (D&D dice only) matches data/dnd-dice.csv', () => {
 test('verification figures quoted in Section 8 and elsewhere', () => {
   has(`${verification.monte_carlo_within_95pct_interval} simulated means`)
   has(`Over ${verification.monte_carlo_configurations} configurations`)
-  has(`$|z| = ${verification.monte_carlo_largest_abs_z}$`)
+  has(`largest standardised error of ${verification.monte_carlo_largest_abs_z}`)
   const [mant, exp] = Number(verification.forward_iteration_vs_linear_solve_max_relative_difference).toExponential(1).split('e')
   has(`${mant} \\times 10^{${Number(exp)}}`)
   has(`${verification.lemma1_random_boards_where_d2_never_finishes} of ${verification.lemma1_random_boards_checked} random boards`)
-  has(`$\\mathbb{E}[T_{100}] = ${verification.proposition5_gauntlet_pass_d100_expected_rolls}$`)
+  has(`$\\mathbb{E}_0[L_{100}] = ${verification.proposition5_gauntlet_pass_d100_expected_rolls}$`)
   has(`${f2(verification.proposition5a_one_ladder_pass_d3_expected_rolls)}`)
   has(`The D100 (${f2(verification.proposition5a_one_ladder_pass_d100_expected_rolls)})`)
   assert.equal(verification.theorem9_policy_is_die_equals_distance, true)
   for (const k of ['theorem2_seat_order_holds_everywhere', 'theorem4_pass_rule_bare_board_monotone', 'theorem8_bounds_hold_for_all_dice']) assert.equal(verification[k], true, k)
   const [m8, e8] = Math.abs(verification.theorem8b_renewal_error_d13).toExponential(1).split('e')
   has(`${m8} \\times 10^{${Number(e8)}}$ for D13`)
+})
+
+test('every result has an "In words" box with a status label, and the notation table exists', () => {
+  const md = paper.replace(/\r\n/g, '\n')
+  const labels = ['proved', 'proved for these cases', 'approximation (error shown)', 'numerical observation']
+  const results = [...md.matchAll(/^\*\*(Lemma|Theorem|Proposition|Corollary|Observation) (\d+)\b[^\n]*/gm)]
+  const names = results.map((r) => `${r[1]} ${r[2]}`)
+  assert.deepEqual(names, ['Lemma 1', 'Theorem 1', 'Theorem 2', 'Theorem 3', 'Theorem 4', 'Proposition 5', 'Theorem 6', 'Corollary 6', 'Theorem 7', 'Theorem 8', 'Observation 1', 'Theorem 9'])
+  for (const r of results) {
+    const before = md.slice(0, r.index).trimEnd()
+    const box = before.slice(before.lastIndexOf('\n\n') + 2)
+    const block = before.slice(0, before.length - box.length).trimEnd()
+    const quote = (block.slice(block.lastIndexOf('\n\n') + 2) + '\n\n' + box).split('\n\n').filter((p) => p.startsWith('>')).join('\n')
+    assert.match(quote, /^> \*\*In words\.\*\*/m, `${r[1]} ${r[2]} needs an "In words" box`)
+    const status = quote.match(/\*\*Status:\*\* ([^\n]*)/)
+    assert.ok(status, `${r[1]} ${r[2]} needs a status`)
+    assert.ok(labels.some((l) => status![1].replace(/\*/g, '').includes(l)), `${r[1]} ${r[2]}: unknown status "${status![1]}"`)
+  }
+  has('| Symbol | Meaning | Example |')
+  // The old notation is gone: R/r for rounds, T for one token's time, S for survival, N for players.
+  for (const old of ['$R$', '$T_n$', '$S(t)', '$N$', 'a_q', 'b_q']) assert.ok(!md.includes(old), `old notation ${old} is still in the paper`)
 })
 
 test('headline numbers in the text', () => {
