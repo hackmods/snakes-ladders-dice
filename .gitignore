@@ -1,0 +1,4 @@
+node_modules/
+paper/paper.html
+*.log
+.DS_Store
