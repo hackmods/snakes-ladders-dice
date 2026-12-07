@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Average game length for every die (Garden Party, 2 players)">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="64" y="24" font-size="16" font-weight="700" fill="#191919">Average game length for every die (Garden Party, 2 players)</text>
+<text x="64" y="44" font-size="12" fill="#555b66">Exact values. A round is every player rolling once. Dots mark the fastest die for each rule.</text>
+<line x1="64" x2="640" y1="368.0" y2="368.0" stroke="#e6e8ec"/>
+<text x="56" y="372.0" font-size="11" text-anchor="end" fill="#555b66">1</text>
+<line x1="64" x2="640" y1="321.9" y2="321.9" stroke="#e6e8ec"/>
+<text x="56" y="325.9" font-size="11" text-anchor="end" fill="#555b66">2</text>
+<line x1="64" x2="640" y1="261.1" y2="261.1" stroke="#e6e8ec"/>
+<text x="56" y="265.1" font-size="11" text-anchor="end" fill="#555b66">5</text>
+<line x1="64" x2="640" y1="215.0" y2="215.0" stroke="#e6e8ec"/>
+<text x="56" y="219.0" font-size="11" text-anchor="end" fill="#555b66">10</text>
+<line x1="64" x2="640" y1="168.9" y2="168.9" stroke="#e6e8ec"/>
+<text x="56" y="172.9" font-size="11" text-anchor="end" fill="#555b66">20</text>
+<line x1="64" x2="640" y1="108.1" y2="108.1" stroke="#e6e8ec"/>
+<text x="56" y="112.1" font-size="11" text-anchor="end" fill="#555b66">50</text>
+<line x1="64" x2="640" y1="62.0" y2="62.0" stroke="#e6e8ec"/>
+<text x="56" y="66.0" font-size="11" text-anchor="end" fill="#555b66">100</text>
+<text x="64.0" y="386" font-size="11" text-anchor="middle" fill="#555b66">D2</text>
+<text x="111.0" y="386" font-size="11" text-anchor="middle" fill="#555b66">D10</text>
+<text x="169.8" y="386" font-size="11" text-anchor="middle" fill="#555b66">D20</text>
+<text x="228.6" y="386" font-size="11" text-anchor="middle" fill="#555b66">D30</text>
+<text x="287.3" y="386" font-size="11" text-anchor="middle" fill="#555b66">D40</text>
+<text x="346.1" y="386" font-size="11" text-anchor="middle" fill="#555b66">D50</text>
+<text x="404.9" y="386" font-size="11" text-anchor="middle" fill="#555b66">D60</text>
+<text x="463.7" y="386" font-size="11" text-anchor="middle" fill="#555b66">D70</text>
+<text x="522.4" y="386" font-size="11" text-anchor="middle" fill="#555b66">D80</text>
+<text x="581.2" y="386" font-size="11" text-anchor="middle" fill="#555b66">D90</text>
+<text x="640.0" y="386" font-size="11" text-anchor="middle" fill="#555b66">D100</text>
+<line x1="64" x2="640" y1="368" y2="368" stroke="#9aa0aa"/>
+<text x="352" y="408" font-size="12" text-anchor="middle" fill="#555b66">Die size (number of faces)</text>
+<text x="16" y="215" font-size="12" text-anchor="middle" fill="#555b66" transform="rotate(-90 16 215)">Expected rounds (log scale)</text>
+<path d="M64.0,115.4L69.9,119.4L75.8,133.0L81.6,137.4L87.5,144.8L93.4,150.2L99.3,155.4L105.1,158.3L111.0,160.2L116.9,162.3L122.8,164.7L128.7,166.0L134.5,167.0L140.4,167.8L146.3,168.8L152.2,169.9L158.0,170.5L163.9,170.8L169.8,170.2L175.7,171.0L181.6,170.8L187.4,170.7L193.3,170.3L199.2,169.1L205.1,168.4L210.9,168.4L216.8,168.3L222.7,167.2L228.6,166.2L234.4,165.1L240.3,164.7L246.2,163.7L252.1,162.6L258.0,161.6L263.8,160.7L269.7,159.5L275.6,158.5L281.5,157.5L287.3,156.5L293.2,155.5L299.1,154.4L305.0,153.5L310.9,152.4L316.7,151.3L322.6,150.5L328.5,149.4L334.4,148.4L340.2,147.2L346.1,146.3L352.0,145.4L357.9,144.4L363.8,143.4L369.6,142.5L375.5,141.6L381.4,140.6L387.3,139.7L393.1,138.8L399.0,137.9L404.9,137.0L410.8,136.1L416.7,135.2L422.5,134.3L428.4,133.4L434.3,132.5L440.2,131.6L446.0,130.8L451.9,129.9L457.8,129.1L463.7,128.3L469.6,127.4L475.4,126.6L481.3,125.7L487.2,124.9L493.1,124.1L498.9,123.5L504.8,122.7L510.7,121.9L516.6,121.1L522.4,120.4L528.3,119.6L534.2,118.9L540.1,118.1L546.0,117.4L551.8,116.6L557.7,115.9L563.6,115.2L569.5,114.5L575.3,113.8L581.2,113.1L587.1,112.4L593.0,111.7L598.9,111.0L604.7,110.3L610.6,109.7L616.5,109.0L622.4,108.4L628.2,107.7L634.1,107.1L640.0,107.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,115.4L69.9,96.8L75.8,114.6L81.6,118.0L87.5,120.8L93.4,129.1L99.3,130.8L105.1,137.0L111.0,139.9L116.9,143.5L122.8,148.9L128.7,149.5L134.5,148.7L140.4,150.9L146.3,151.8L152.2,153.2L158.0,155.2L163.9,155.4L169.8,155.0L175.7,158.9L181.6,158.8L187.4,159.0L193.3,158.9L199.2,157.6L205.1,157.1L210.9,159.9L216.8,159.9L222.7,158.6L228.6,158.0L234.4,156.8L240.3,158.4L246.2,157.5L252.1,156.1L258.0,155.1L263.8,154.3L269.7,153.0L275.6,152.4L281.5,151.5L287.3,150.5L293.2,149.6L299.1,148.8L305.0,148.1L310.9,147.0L316.7,145.9L322.6,146.2L328.5,145.2L334.4,144.2L340.2,143.2L346.1,142.3L352.0,141.5L357.9,140.6L363.8,139.5L369.6,138.5L375.5,137.7L381.4,136.8L387.3,135.9L393.1,135.0L399.0,134.1L404.9,133.3L410.8,132.4L416.7,132.2L422.5,131.3L428.4,130.3L434.3,129.5L440.2,128.6L446.0,128.8L451.9,127.9L457.8,127.1L463.7,126.3L469.6,125.5L475.4,124.5L481.3,123.8L487.2,122.9L493.1,122.1L498.9,122.6L504.8,121.8L510.7,121.0L516.6,120.2L522.4,119.4L528.3,119.2L534.2,118.5L540.1,117.6L546.0,116.9L551.8,116.1L557.7,115.4L563.6,114.6L569.5,114.3L575.3,113.6L581.2,112.9L587.1,112.2L593.0,111.5L598.9,110.8L604.7,110.1L610.6,109.7L616.5,109.0L622.4,108.4L628.2,107.7L634.1,107.1L640.0,107.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,116.9L69.9,122.4L75.8,138.6L81.6,146.5L87.5,156.9L93.4,166.2L99.3,174.0L105.1,179.9L111.0,184.8L116.9,189.8L122.8,195.1L128.7,200.1L134.5,204.2L140.4,207.9L146.3,211.7L152.2,216.1L158.0,219.5L163.9,222.5L169.8,225.2L175.7,227.8L181.6,230.7L187.4,233.3L193.3,235.8L199.2,237.5L205.1,239.7L210.9,242.0L216.8,246.0L222.7,247.8L228.6,249.6L234.4,251.4L240.3,253.2L246.2,254.9L252.1,256.2L258.0,257.7L263.8,259.9L269.7,261.3L275.6,262.8L281.5,264.2L287.3,265.7L293.2,267.1L299.1,268.5L305.0,269.8L310.9,271.1L316.7,272.3L322.6,273.5L328.5,274.4L334.4,275.5L340.2,276.6L346.1,277.7L352.0,279.3L357.9,280.4L363.8,281.5L369.6,282.6L375.5,283.6L381.4,284.4L387.3,285.4L393.1,286.5L399.0,287.6L404.9,288.6L410.8,289.6L416.7,290.6L422.5,291.8L428.4,292.7L434.3,293.6L440.2,294.5L446.0,295.4L451.9,296.2L457.8,296.6L463.7,297.5L469.6,298.5L475.4,299.2L481.3,300.0L487.2,300.7L493.1,301.2L498.9,301.9L504.8,302.6L510.7,303.3L516.6,303.9L522.4,304.6L528.3,305.3L534.2,305.8L540.1,306.4L546.0,307.0L551.8,307.5L557.7,308.0L563.6,308.2L569.5,308.7L575.3,309.2L581.2,309.7L587.1,310.1L593.0,310.6L598.9,310.9L604.7,311.3L610.6,311.6L616.5,312.0L622.4,312.4L628.2,312.7L634.1,313.1L640.0,314.0" fill="none" stroke="#00a383" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="646" x2="658" y1="107.7" y2="107.7" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="662" y="111.7" font-size="12" font-weight="600" fill="#191919">Exact landing</text>
+<line x1="646" x2="658" y1="122.7" y2="122.7" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="662" y="126.7" font-size="12" font-weight="600" fill="#191919">Bounce back</text>
+<line x1="646" x2="658" y1="314.0" y2="314.0" stroke="#00a383" stroke-width="3" stroke-linecap="round"/>
+<text x="662" y="318.0" font-size="12" font-weight="600" fill="#191919">Pass to win</text>
+<text x="175.7" y="191.0" font-size="11" font-weight="700" text-anchor="middle" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">D21</text>
+<text x="210.9" y="179.9" font-size="11" font-weight="700" text-anchor="middle" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">D27</text>
+<text x="640.0" y="334.0" font-size="11" font-weight="700" text-anchor="middle" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">D100</text>
+<circle cx="175.7" cy="171.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="210.9" cy="159.9" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="640.0" cy="314.0" r="5.5" fill="#00a383" stroke="#ffffff" stroke-width="2"/>
+</svg>

@@ -1,0 +1,11 @@
+name: Bug
+description: Something in the code, scripts or data does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you run, and what happened?
+      description: Include the command, your Node.js version (`node --version`) and the output.
+    validations:
+      required: true

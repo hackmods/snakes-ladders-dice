@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Bare board, exact landing: the exact value sits inside the Theorem 8 bounds">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="64" y="24" font-size="16" font-weight="700" fill="#191919">Bare board, exact landing: the exact value sits inside the Theorem 8 bounds</text>
+<text x="64" y="44" font-size="12" fill="#555b66">Bounds n + 2(m - n)/(n + 1) and n + 2(m - 1)/(n + 1), m = 100. Together they rule out every die outside D10-D19.</text>
+<line x1="64" x2="640" y1="368.0" y2="368.0" stroke="#e6e8ec"/>
+<text x="56" y="372.0" font-size="11" text-anchor="end" fill="#555b66">20</text>
+<line x1="64" x2="640" y1="304.3" y2="304.3" stroke="#e6e8ec"/>
+<text x="56" y="308.3" font-size="11" text-anchor="end" fill="#555b66">30</text>
+<line x1="64" x2="640" y1="240.5" y2="240.5" stroke="#e6e8ec"/>
+<text x="56" y="244.5" font-size="11" text-anchor="end" fill="#555b66">40</text>
+<line x1="64" x2="640" y1="176.8" y2="176.8" stroke="#e6e8ec"/>
+<text x="56" y="180.8" font-size="11" text-anchor="end" fill="#555b66">50</text>
+<line x1="64" x2="640" y1="113.0" y2="113.0" stroke="#e6e8ec"/>
+<text x="56" y="117.0" font-size="11" text-anchor="end" fill="#555b66">60</text>
+<text x="64.0" y="386" font-size="11" text-anchor="middle" fill="#555b66">D2</text>
+<text x="109.5" y="386" font-size="11" text-anchor="middle" fill="#555b66">D5</text>
+<text x="185.3" y="386" font-size="11" text-anchor="middle" fill="#555b66">D10</text>
+<text x="261.1" y="386" font-size="11" text-anchor="middle" fill="#555b66">D15</text>
+<text x="336.8" y="386" font-size="11" text-anchor="middle" fill="#555b66">D20</text>
+<text x="412.6" y="386" font-size="11" text-anchor="middle" fill="#555b66">D25</text>
+<text x="488.4" y="386" font-size="11" text-anchor="middle" fill="#555b66">D30</text>
+<text x="564.2" y="386" font-size="11" text-anchor="middle" fill="#555b66">D35</text>
+<text x="640.0" y="386" font-size="11" text-anchor="middle" fill="#555b66">D40</text>
+<line x1="64" x2="640" y1="368" y2="368" stroke="#9aa0aa"/>
+<text x="352" y="408" font-size="12" text-anchor="middle" fill="#555b66">Die size (number of faces)</text>
+<text x="16" y="215" font-size="12" text-anchor="middle" fill="#555b66" transform="rotate(-90 16 215)">Expected rolls, one player</text>
+<polygon points="64.0,62.0 79.2,160.8 94.3,217.5 109.5,253.3 124.6,276.9 139.8,293.1 154.9,304.3 170.1,311.9 185.3,317.0 200.4,320.2 215.6,321.9 230.7,322.5 245.9,322.1 261.1,321.0 276.2,319.3 291.4,317.0 306.5,314.3 321.7,311.3 336.8,307.9 352.0,304.3 367.2,300.4 382.3,296.3 397.5,292.0 412.6,287.6 427.8,283.0 442.9,278.3 458.1,273.5 473.3,268.6 488.4,263.5 503.6,258.4 518.7,253.3 533.9,248.0 549.1,242.7 564.2,237.3 579.4,231.9 594.5,226.4 609.7,220.9 624.8,215.3 640.0,209.7 640.0,221.8 624.8,227.4 609.7,233.0 594.5,238.5 579.4,243.9 564.2,249.4 549.1,254.7 533.9,260.0 518.7,265.2 503.6,270.4 488.4,275.5 473.3,280.4 458.1,285.3 442.9,290.1 427.8,294.8 412.6,299.3 397.5,303.7 382.3,308.0 367.2,312.0 352.0,315.8 336.8,319.4 321.7,322.7 306.5,325.7 291.4,328.3 276.2,330.5 261.1,332.1 245.9,333.1 230.7,333.4 215.6,332.7 200.4,330.8 185.3,327.4 170.1,322.1 154.9,314.2 139.8,302.7 124.6,286.0 109.5,261.8 94.3,225.2 79.2,167.2 64.0,66.3" fill="#257de0" fill-opacity="0.13"/>
+<path d="M64.0,62.0L79.2,160.8L94.3,217.5L109.5,253.3L124.6,276.9L139.8,293.1L154.9,304.3L170.1,311.9L185.3,317.0L200.4,320.2L215.6,321.9L230.7,322.5L245.9,322.1L261.1,321.0L276.2,319.3L291.4,317.0L306.5,314.3L321.7,311.3L336.8,307.9L352.0,304.3L367.2,300.4L382.3,296.3L397.5,292.0L412.6,287.6L427.8,283.0L442.9,278.3L458.1,273.5L473.3,268.6L488.4,263.5L503.6,258.4L518.7,253.3L533.9,248.0L549.1,242.7L564.2,237.3L579.4,231.9L594.5,226.4L609.7,220.9L624.8,215.3L640.0,209.7" fill="none" stroke="#8a909c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M64.0,64.8L79.2,165.1L94.3,222.6L109.5,258.9L124.6,283.0L139.8,299.5L154.9,310.9L170.1,318.7L185.3,324.0L200.4,327.3L215.6,329.1L230.7,329.8L245.9,329.5L261.1,328.4L276.2,326.8L291.4,324.6L306.5,321.9L321.7,318.9L336.8,315.6L352.0,312.0L367.2,308.1L382.3,304.1L397.5,299.8L412.6,295.4L427.8,290.9L442.9,286.2L458.1,281.4L473.3,276.5L488.4,271.5L503.6,266.4L518.7,261.2L533.9,256.0L549.1,250.7L564.2,245.3L579.4,239.9L594.5,234.5L609.7,229.0L624.8,223.4L640.0,217.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,66.3L79.2,167.2L94.3,225.2L109.5,261.8L124.6,286.0L139.8,302.7L154.9,314.2L170.1,322.1L185.3,327.4L200.4,330.8L215.6,332.7L230.7,333.4L245.9,333.1L261.1,332.1L276.2,330.5L291.4,328.3L306.5,325.7L321.7,322.7L336.8,319.4L352.0,315.8L367.2,312.0L382.3,308.0L397.5,303.7L412.6,299.3L427.8,294.8L442.9,290.1L458.1,285.3L473.3,280.4L488.4,275.5L503.6,270.4L518.7,265.2L533.9,260.0L549.1,254.7L564.2,249.4L579.4,243.9L594.5,238.5L609.7,233.0L624.8,227.4L640.0,221.8" fill="none" stroke="#b3b8c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="646" x2="658" y1="209.7" y2="209.7" stroke="#8a909c" stroke-width="3" stroke-linecap="round"/>
+<text x="662" y="213.7" font-size="12" font-weight="600" fill="#191919">Upper bound</text>
+<line x1="646" x2="658" y1="224.7" y2="224.7" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="662" y="228.7" font-size="12" font-weight="600" fill="#191919">E[T] exact</text>
+<line x1="646" x2="658" y1="239.7" y2="239.7" stroke="#b3b8c2" stroke-width="3" stroke-linecap="round"/>
+<text x="662" y="243.7" font-size="12" font-weight="600" fill="#191919">Lower bound</text>
+<text x="230.7" y="349.8" font-size="11" font-weight="700" text-anchor="middle" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">D13: 26 rolls</text>
+<circle cx="230.7" cy="329.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</svg>

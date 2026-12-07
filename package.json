@@ -1,0 +1,42 @@
+{
+  "name": "snakes-ladders-dice",
+  "version": "1.0.0",
+  "description": "Which die finishes Snakes and Ladders fastest? Exact Markov-chain analysis of D2 to D100 under three end rules, with proofs, reproducible data and figures.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "author": "Ryan Morris",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hackmods/snakes-ladders-dice.git"
+  },
+  "homepage": "https://github.com/hackmods/snakes-ladders-dice#readme",
+  "keywords": [
+    "snakes-and-ladders",
+    "markov-chain",
+    "probability",
+    "dice",
+    "stopping-time",
+    "dynamic-programming",
+    "reproducible-research"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\"",
+    "reproduce": "node scripts/reproduce.ts",
+    "check": "node scripts/reproduce.ts --check",
+    "typecheck": "tsc --noEmit",
+    "paper": "node scripts/build-paper.ts",
+    "ci": "npm run typecheck && npm test && npm run check"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.19.4",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.0.3",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}

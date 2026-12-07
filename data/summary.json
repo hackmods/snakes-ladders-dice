@@ -1,0 +1,375 @@
+{
+  "best": {
+    "garden": {
+      "exact": {
+        "1": {
+          "die": 17,
+          "mean": 29.3376
+        },
+        "2": {
+          "die": 21,
+          "mean": 19.3781
+        },
+        "3": {
+          "die": 23,
+          "mean": 15.3502
+        },
+        "4": {
+          "die": 28,
+          "mean": 12.9393
+        }
+      },
+      "bounce": {
+        "1": {
+          "die": 21,
+          "mean": 39.5408
+        },
+        "2": {
+          "die": 27,
+          "mean": 22.908
+        },
+        "3": {
+          "die": 28,
+          "mean": 16.9993
+        },
+        "4": {
+          "die": 28,
+          "mean": 14.0217
+        }
+      },
+      "overshoot": {
+        "1": {
+          "die": 100,
+          "mean": 2.716
+        },
+        "2": {
+          "die": 100,
+          "mean": 2.25248
+        },
+        "3": {
+          "die": 100,
+          "mean": 2.09358
+        },
+        "4": {
+          "die": 100,
+          "mean": 2.01947
+        }
+      }
+    },
+    "pit": {
+      "exact": {
+        "1": {
+          "die": 23,
+          "mean": 36.258
+        },
+        "2": {
+          "die": 26,
+          "mean": 22.3299
+        },
+        "3": {
+          "die": 29,
+          "mean": 17.2235
+        },
+        "4": {
+          "die": 32,
+          "mean": 14.3659
+        }
+      },
+      "bounce": {
+        "1": {
+          "die": 26,
+          "mean": 45.0272
+        },
+        "2": {
+          "die": 32,
+          "mean": 25.7466
+        },
+        "3": {
+          "die": 38,
+          "mean": 18.7627
+        },
+        "4": {
+          "die": 38,
+          "mean": 15.1964
+        }
+      },
+      "overshoot": {
+        "1": {
+          "die": 100,
+          "mean": 2.77822
+        },
+        "2": {
+          "die": 100,
+          "mean": 2.28575
+        },
+        "3": {
+          "die": 100,
+          "mean": 2.11396
+        },
+        "4": {
+          "die": 100,
+          "mean": 2.03215
+        }
+      }
+    },
+    "sky": {
+      "exact": {
+        "1": {
+          "die": 9,
+          "mean": 22.5928
+        },
+        "2": {
+          "die": 15,
+          "mean": 16.2467
+        },
+        "3": {
+          "die": 19,
+          "mean": 13.45
+        },
+        "4": {
+          "die": 24,
+          "mean": 11.5599
+        }
+      },
+      "bounce": {
+        "1": {
+          "die": 11,
+          "mean": 26.9355
+        },
+        "2": {
+          "die": 15,
+          "mean": 17.7597
+        },
+        "3": {
+          "die": 22,
+          "mean": 13.9921
+        },
+        "4": {
+          "die": 24,
+          "mean": 11.8768
+        }
+      },
+      "overshoot": {
+        "1": {
+          "die": 100,
+          "mean": 2.63124
+        },
+        "2": {
+          "die": 100,
+          "mean": 2.2134
+        },
+        "3": {
+          "die": 100,
+          "mean": 2.07107
+        },
+        "4": {
+          "die": 100,
+          "mean": 2.00615
+        }
+      }
+    },
+    "blank": {
+      "exact": {
+        "1": {
+          "die": 13,
+          "mean": 26
+        },
+        "2": {
+          "die": 19,
+          "mean": 18.3902
+        },
+        "3": {
+          "die": 23,
+          "mean": 14.9484
+        },
+        "4": {
+          "die": 27,
+          "mean": 12.8759
+        }
+      },
+      "bounce": {
+        "1": {
+          "die": 13,
+          "mean": 26
+        },
+        "2": {
+          "die": 19,
+          "mean": 18.3902
+        },
+        "3": {
+          "die": 23,
+          "mean": 14.9484
+        },
+        "4": {
+          "die": 27,
+          "mean": 12.8759
+        }
+      },
+      "overshoot": {
+        "1": {
+          "die": 100,
+          "mean": 2.67803
+        },
+        "2": {
+          "die": 100,
+          "mean": 2.24149
+        },
+        "3": {
+          "die": 100,
+          "mean": 2.08837
+        },
+        "4": {
+          "die": 100,
+          "mean": 2.01658
+        }
+      }
+    }
+  },
+  "garden_d6_2p": {
+    "exact": 28.7552,
+    "bounce": 41.2909,
+    "overshoot": 23.9898
+  },
+  "garden_d100_2p": {
+    "exact": 50.2513,
+    "bounce": 50.2513,
+    "overshoot": 2.25248
+  },
+  "pit_d2_exact_2p": 166347,
+  "garden_seat1_d6_exact": {
+    "2": 0.507034,
+    "3": 0.341828,
+    "4": 0.258779
+  },
+  "garden_seat1_d100_pass": {
+    "2": 0.684139,
+    "3": 0.580098,
+    "4": 0.532876
+  },
+  "strategist": {
+    "garden|exact|any": {
+      "value": 6.89,
+      "best_fixed_die": 17,
+      "best_fixed": 29.3376
+    },
+    "garden|exact|dnd": {
+      "value": 8.04622,
+      "best_fixed_die": 12,
+      "best_fixed": 29.9903
+    },
+    "garden|bounce|any": {
+      "value": 6.36652,
+      "best_fixed_die": 21,
+      "best_fixed": 39.5408
+    },
+    "garden|bounce|dnd": {
+      "value": 6.91373,
+      "best_fixed_die": 20,
+      "best_fixed": 42.1783
+    },
+    "garden|overshoot|any": {
+      "value": 2.716,
+      "best_fixed_die": 100,
+      "best_fixed": 2.716
+    },
+    "garden|overshoot|dnd": {
+      "value": 2.716,
+      "best_fixed_die": 100,
+      "best_fixed": 2.716
+    },
+    "pit|exact|any": {
+      "value": 10.4063,
+      "best_fixed_die": 23,
+      "best_fixed": 36.258
+    },
+    "pit|exact|dnd": {
+      "value": 15.8184,
+      "best_fixed_die": 20,
+      "best_fixed": 37.556
+    },
+    "pit|bounce|any": {
+      "value": 9.60576,
+      "best_fixed_die": 26,
+      "best_fixed": 45.0272
+    },
+    "pit|bounce|dnd": {
+      "value": 13.9536,
+      "best_fixed_die": 20,
+      "best_fixed": 51.5339
+    },
+    "pit|overshoot|any": {
+      "value": 2.77822,
+      "best_fixed_die": 100,
+      "best_fixed": 2.77822
+    },
+    "pit|overshoot|dnd": {
+      "value": 2.77822,
+      "best_fixed_die": 100,
+      "best_fixed": 2.77822
+    },
+    "sky|exact|any": {
+      "value": 6.28016,
+      "best_fixed_die": 9,
+      "best_fixed": 22.5928
+    },
+    "sky|exact|dnd": {
+      "value": 7.61106,
+      "best_fixed_die": 8,
+      "best_fixed": 23.1561
+    },
+    "sky|bounce|any": {
+      "value": 5.7487,
+      "best_fixed_die": 11,
+      "best_fixed": 26.9355
+    },
+    "sky|bounce|dnd": {
+      "value": 6.40912,
+      "best_fixed_die": 12,
+      "best_fixed": 27.219
+    },
+    "sky|overshoot|any": {
+      "value": 2.63124,
+      "best_fixed_die": 100,
+      "best_fixed": 2.63124
+    },
+    "sky|overshoot|dnd": {
+      "value": 2.63124,
+      "best_fixed_die": 100,
+      "best_fixed": 2.63124
+    },
+    "blank|exact|any": {
+      "value": 5.68738,
+      "best_fixed_die": 13,
+      "best_fixed": 26
+    },
+    "blank|exact|dnd": {
+      "value": 6.91369,
+      "best_fixed_die": 12,
+      "best_fixed": 26.1026
+    },
+    "blank|bounce|any": {
+      "value": 5.34673,
+      "best_fixed_die": 13,
+      "best_fixed": 26
+    },
+    "blank|bounce|dnd": {
+      "value": 5.88028,
+      "best_fixed_die": 12,
+      "best_fixed": 26.1026
+    },
+    "blank|overshoot|any": {
+      "value": 2.67803,
+      "best_fixed_die": 100,
+      "best_fixed": 2.67803
+    },
+    "blank|overshoot|dnd": {
+      "value": 2.67803,
+      "best_fixed_die": 100,
+      "best_fixed": 2.67803
+    }
+  },
+  "bare_exact_best_solo": {
+    "die": 13,
+    "mean": 25.9999998072
+  }
+}
