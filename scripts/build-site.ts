@@ -48,6 +48,7 @@ const BIBTEX = `@misc{morris2026snakes,
   note         = {Paper, code and data}
 }`
 
+// Heading text comes from markdown-it with tags stripped, so it is already HTML-escaped.
 // Results shown as cards above the paper. Every number is read from data/.
 const cards = [
   { tone: 'exact', k: 'Exact landing', v: `D${best2.exact['2'].die}`, s: `${f2(best2.exact['2'].mean)} rounds for 2 players, against ${f2(summary.garden_d6_2p.exact)} with a D6` },
@@ -58,7 +59,7 @@ const cards = [
 
 const toc = headings
   .filter((h) => h.level === 2 || /^7\.1/.test(h.text))
-  .map((h) => `<li class="l${h.level}"><a href="#${h.id}">${esc(h.text)}</a></li>`)
+  .map((h) => `<li class="l${h.level}"><a href="#${h.id}">${h.text}</a></li>`)
   .join('')
 
 // The byline and links before the Abstract repeat the page header, so the web page starts at the Abstract.
