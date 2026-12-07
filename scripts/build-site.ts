@@ -58,7 +58,8 @@ const cards = [
 
 // Heading text comes from markdown-it with tags stripped, so it is already HTML-escaped: no esc() here.
 const toc = headings
-  .filter((h) => h.level === 2 || /^7\.1/.test(h.text))
+  // Top-level sections, plus the subsections a reader jumps back to: the notation table, the worked example, D&D dice.
+  .filter((h) => h.level === 2 || /^(2\.[13]|7\.1) /.test(h.text))
   .map((h) => `<li class="l${h.level}"><a href="#${h.id}">${h.text}</a></li>`)
   .join('')
 
